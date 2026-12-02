@@ -142,7 +142,7 @@ export default function AdminAnnouncements() {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '10px', marginBottom: '8px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   {item.pinned && (
-                    <span style={{ fontSize: '0.72rem', background: 'rgba(212,175,55,0.2)', color: 'var(--gold-300)', padding: '2px 8px', borderRadius: '4px', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px' }}>
+                    <span style={{ fontSize: '0.72rem', background: 'rgba(139,92,246,0.22)', color: 'var(--gold-300)', padding: '2px 8px', borderRadius: '4px', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px' }}>
                       <Pin size={12} /> Pinned
                     </span>
                   )}

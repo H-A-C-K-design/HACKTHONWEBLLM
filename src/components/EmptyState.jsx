@@ -27,37 +27,43 @@ export default function EmptyState({
         textAlign: 'center',
       }}
     >
-      <div style={{
-        width: '80px',
-        height: '80px',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        borderRadius: '20px',
-        background: 'rgba(212, 175, 55, 0.08)',
-        border: '1px solid rgba(212, 175, 55, 0.15)',
-        marginBottom: '20px',
-      }}>
-        <Icon size={36} color="var(--gold-500)" strokeWidth={1.5} />
+      <div
+        style={{
+          width: '80px',
+          height: '80px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          borderRadius: '20px',
+          background: 'rgba(139, 92, 246, 0.12)',
+          border: '1px solid rgba(56, 189, 248, 0.28)',
+          marginBottom: '20px',
+        }}
+      >
+        <Icon size={36} color="#67E8F9" strokeWidth={1.5} />
       </div>
 
-      <h3 style={{
-        fontFamily: "'Playfair Display', serif",
-        fontSize: '1.3rem',
-        fontWeight: 600,
-        color: 'var(--text-primary)',
-        marginBottom: '8px',
-      }}>
+      <h3
+        style={{
+          fontFamily: "'Space Grotesk', sans-serif",
+          fontSize: '1.3rem',
+          fontWeight: 600,
+          color: 'var(--text-primary)',
+          marginBottom: '8px',
+        }}
+      >
         {title}
       </h3>
 
-      <p style={{
-        fontSize: '0.95rem',
-        color: 'var(--text-muted)',
-        maxWidth: '320px',
-        lineHeight: 1.5,
-        marginBottom: action ? '20px' : 0,
-      }}>
+      <p
+        style={{
+          fontSize: '0.95rem',
+          color: 'var(--text-muted)',
+          maxWidth: '320px',
+          lineHeight: 1.5,
+          marginBottom: action ? '20px' : 0,
+        }}
+      >
         {description}
       </p>
 
@@ -66,10 +72,10 @@ export default function EmptyState({
           onClick={action}
           style={{
             padding: '10px 24px',
-            background: 'rgba(212, 175, 55, 0.1)',
-            border: '1px solid rgba(212, 175, 55, 0.3)',
+            background: 'rgba(59, 130, 246, 0.15)',
+            border: '1px solid rgba(56, 189, 248, 0.4)',
             borderRadius: '10px',
-            color: 'var(--gold-400)',
+            color: '#67E8F9',
             fontWeight: 600,
             cursor: 'pointer',
             transition: 'all 0.2s ease',

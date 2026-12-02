@@ -243,7 +243,7 @@ export default function HelpSession() {
           {/* Form to submit a help request */}
           <GlassCard>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '18px' }}>
-              <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: 'rgba(212,175,55,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--gold-400)' }}>
+              <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: 'rgba(59,130,246,0.18)', border: '1px solid rgba(56,189,248,0.32)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--gold-300)' }}>
                 <LifeBuoy size={22} />
               </div>
               <div>

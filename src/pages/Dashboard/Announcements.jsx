@@ -1,16 +1,20 @@
 import { useState, useEffect, useMemo } from 'react';
-import { motion } from 'framer-motion';
-import { Megaphone, Pin, Clock, User, Filter, AlertTriangle } from 'lucide-react';
+import { Megaphone, Pin, Clock, User, AlertTriangle } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useRealtime } from '../../hooks/useRealtime';
 import { updateUserProfile } from '../../firebase/db';
 import GlassCard from '../../components/GlassCard';
 import EmptyState from '../../components/EmptyState';
 import { formatDate } from '../../utils/formatDate';
+import {
+  StickyHeaderSlot,
+  StaggerRevealGroup,
+  StaggerRevealItem,
+} from './DashboardMotion';
 
 export default function Announcements() {
-  const { user, profile } = useAuth();
-  const { data: rawAnnouncements, loading } = useRealtime('announcements');
+  const { user } = useAuth();
+  const { data: rawAnnouncements } = useRealtime('announcements');
   const [filter, setFilter] = useState('all'); // 'all' | 'important' | 'urgent'
 
   // Mark all announcements as read when viewing this page
@@ -43,34 +47,32 @@ export default function Announcements() {
 
   return (
     <div className="announcements-page">
+      <StickyHeaderSlot>
+        <div className="topbar-filter-group" role="group" aria-label="Broadcast priority filter">
+          <span className="topbar-filter-label">Priority:</span>
+          {[
+            { id: 'all', label: 'All Broadcasts' },
+            { id: 'important', label: 'Important' },
+            { id: 'urgent', label: 'Urgent Only' },
+          ].map((opt) => (
+            <button
+              key={opt.id}
+              type="button"
+              className={`filter-pill filter-pill-sm ${filter === opt.id ? 'active' : ''}`}
+              onClick={() => setFilter(opt.id)}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+      </StickyHeaderSlot>
+
       <div className="dash-section-header">
         <div>
           <h2 className="dash-heading">Official Broadcasts</h2>
           <p className="dash-subheading">
             Direct transmissions from Sanjivani University hackathon committee
           </p>
-        </div>
-
-        {/* Filter Pills */}
-        <div className="filter-pills">
-          <button
-            className={`filter-pill ${filter === 'all' ? 'active' : ''}`}
-            onClick={() => setFilter('all')}
-          >
-            All Broadcasts
-          </button>
-          <button
-            className={`filter-pill ${filter === 'important' ? 'active' : ''}`}
-            onClick={() => setFilter('important')}
-          >
-            Important
-          </button>
-          <button
-            className={`filter-pill ${filter === 'urgent' ? 'active' : ''}`}
-            onClick={() => setFilter('urgent')}
-          >
-            Urgent Only
-          </button>
         </div>
       </div>
 
@@ -85,24 +87,24 @@ export default function Announcements() {
           }
         />
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+        <StaggerRevealGroup style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           {announcements.map((item) => {
             const isPinned = item.pinned;
             const priority = item.priority || 'normal';
 
             return (
-              <GlassCard
-                key={item.id}
-                style={
-                  isPinned
-                    ? {
-                        border: '1px solid rgba(212,175,55,0.4)',
-                        background: 'rgba(212,175,55,0.03)',
-                        boxShadow: '0 4px 20px rgba(212,175,55,0.1)',
-                      }
-                    : {}
-                }
-              >
+              <StaggerRevealItem key={item.id}>
+                <GlassCard
+                  style={
+                    isPinned
+                      ? {
+                          border: '1px solid rgba(56,189,248,0.45)',
+                          background: 'rgba(59,130,246,0.06)',
+                          boxShadow: '0 4px 24px rgba(59,130,246,0.14)',
+                        }
+                      : {}
+                  }
+                >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '10px', marginBottom: '12px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
                     {isPinned && (
@@ -112,7 +114,7 @@ export default function Announcements() {
                           alignItems: 'center',
                           gap: '4px',
                           padding: '3px 8px',
-                          background: 'rgba(212,175,55,0.2)',
+                          background: 'rgba(139,92,246,0.22)',
                           color: 'var(--gold-300)',
                           borderRadius: '6px',
                           fontSize: '0.72rem',
@@ -157,10 +159,11 @@ export default function Announcements() {
                 >
                   {item.body}
                 </div>
-              </GlassCard>
+                </GlassCard>
+              </StaggerRevealItem>
             );
           })}
-        </div>
+        </StaggerRevealGroup>
       )}
     </div>
   );

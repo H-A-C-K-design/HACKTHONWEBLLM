@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════
    HEXONA-LLM — Authentication Pages Styling
+   Theme: Deep Cosmic Obsidian + Purple / Blue / Cyan
    ═══════════════════════════════════════════════════════ */
 
 .auth-page {
@@ -10,7 +11,9 @@
   justify-content: center;
   padding: var(--space-xl) var(--space-md);
   overflow: hidden;
-  background: var(--bg-0);
+  background: radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.16), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(34, 211, 238, 0.12), transparent 45%),
+    var(--bg-0);
 }
 
 .auth-container {
@@ -45,10 +48,10 @@
 }
 
 .auth-branding-tagline {
-  font-family: var(--font-accent);
-  font-size: 1.1rem;
-  letter-spacing: 0.15em;
-  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  letter-spacing: 0.16em;
+  color: #67E8F9;
   text-transform: uppercase;
 }
 
@@ -57,29 +60,44 @@
   max-width: 380px;
   height: auto;
   margin-top: var(--space-md);
-  filter: drop-shadow(0 15px 35px rgba(212, 175, 55, 0.25));
+  filter: drop-shadow(0 15px 35px rgba(56, 189, 248, 0.25));
   object-fit: contain;
 }
 
 /* ── Form Card ── */
 .auth-form-card {
   padding: var(--space-2xl);
-  background: rgba(18, 18, 20, 0.75);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--glass-border);
+  background: rgba(13, 16, 32, 0.78);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(139, 92, 246, 0.28);
   border-radius: var(--radius-xl);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 60px rgba(2, 6, 23, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   position: relative;
+}
+
+.auth-back-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+  transition: color var(--duration-fast);
+}
+
+.auth-back-home:hover {
+  color: #67E8F9;
 }
 
 .auth-title {
   font-family: var(--font-display);
   font-size: 1.85rem;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--text-primary);
   margin-bottom: 6px;
-  letter-spacing: 0.02em;
+  letter-spacing: -0.01em;
 }
 
 .auth-subtitle {
@@ -124,117 +142,97 @@
 }
 
 .auth-remember input[type="checkbox"] {
-  accent-color: var(--gold-500);
+  accent-color: #8B5CF6;
   width: 16px;
   height: 16px;
   cursor: pointer;
 }
 
 .auth-forgot {
-  color: var(--gold-400);
+  color: #67E8F9;
   font-weight: 500;
   transition: color var(--duration-fast);
 }
 
 .auth-forgot:hover {
-  color: var(--gold-300);
+  color: #FFFFFF;
   text-decoration: underline;
 }
 
-/* ── Divider ── */
+/* ── Google OAuth Divider & Button ── */
 .auth-divider {
   display: flex;
   align-items: center;
-  text-align: center;
-  margin: var(--space-md) 0;
+  gap: 12px;
+  margin: 18px 0 14px;
   color: var(--text-muted);
-  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
 }
 
 .auth-divider::before,
 .auth-divider::after {
   content: '';
   flex: 1;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.25), transparent);
 }
 
-.auth-divider span {
-  padding: 0 var(--space-md);
-}
-
-/* ── Google Button ── */
-.google-btn,
-.google-auth-btn {
+.auth-google-btn {
   width: 100%;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  padding: 13px 24px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  gap: 10px;
+  padding: 13px 20px;
   border-radius: 10px;
-  color: #ffffff;
-  font-family: var(--font-body, 'Inter', sans-serif);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  color: #f8fafc;
+  font-family: var(--font-body);
   font-size: 0.95rem;
   font-weight: 600;
-  letter-spacing: 0.01em;
   cursor: pointer;
-  outline: none;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
-  user-select: none;
-  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.google-btn:hover,
-.google-auth-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(212, 175, 55, 0.55);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.4), 0 0 16px rgba(212, 175, 55, 0.2);
-  color: #ffffff;
+.auth-google-btn:hover:not(:disabled) {
+  background: rgba(59, 130, 246, 0.12);
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: 0 8px 24px -8px rgba(56, 189, 248, 0.32);
+  transform: translateY(-1px);
 }
 
-.google-btn:active,
-.google-auth-btn:active {
-  transform: translateY(0);
-}
-
-.google-btn:disabled,
-.google-auth-btn:disabled {
+.auth-google-btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
-  transform: none;
 }
 
-.google-icon {
-  width: 20px;
-  height: 20px;
+.auth-google-icon {
   flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 /* ── Footer / Switch Link ── */
-.auth-footer {
+.auth-footer,
+.auth-footer-text {
   margin-top: var(--space-lg);
   text-align: center;
   font-size: 0.9rem;
   color: var(--text-muted);
 }
 
-.auth-footer a {
-  color: var(--gold-400);
+.auth-footer a,
+.auth-footer-text a {
+  color: #67E8F9;
   font-weight: 600;
   margin-left: 6px;
 }
 
-.auth-footer a:hover {
-  color: var(--gold-300);
+.auth-footer a:hover,
+.auth-footer-text a:hover {
+  color: #FFFFFF;
   text-decoration: underline;
 }
 

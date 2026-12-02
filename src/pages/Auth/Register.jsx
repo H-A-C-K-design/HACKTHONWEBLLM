@@ -5,20 +5,19 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { motion } from 'framer-motion';
 import toast from 'react-hot-toast';
 import { registerSchema } from '../../utils/validators';
-import { registerUser, signInWithGoogle, getAuthErrorMessage } from '../../firebase/auth';
+import { registerUser, getAuthErrorMessage } from '../../firebase/auth';
 import { useAuth } from '../../context/AuthContext';
 import AnimatedBackground from '../../components/AnimatedBackground';
 import Logo from '../../components/Logo';
 import GoldButton from '../../components/GoldButton';
 import Robot3D from '../../components/Robot3D';
+import GoogleAuthButton from './GoogleAuthButton';
 import './Auth.css';
 
 export default function Register() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const [loading, setLoading] = useState(false);
-
-  const [googleLoading, setGoogleLoading] = useState(false);
 
   const { register, handleSubmit, formState: { errors } } = useForm({
     resolver: zodResolver(registerSchema),
@@ -43,20 +42,6 @@ export default function Register() {
     }
   };
 
-  const handleGoogle = async () => {
-    setGoogleLoading(true);
-    try {
-      await signInWithGoogle();
-      toast.success('Welcome to HEXONA-LLM!');
-      navigate('/dashboard');
-    } catch (err) {
-      console.error('Google Sign-In Error:', err);
-      toast.error(getAuthErrorMessage(err));
-    } finally {
-      setGoogleLoading(false);
-    }
-  };
-
   return (
     <div className="auth-page">
       <AnimatedBackground variant="auth" />
@@ -64,7 +49,7 @@ export default function Register() {
       <div className="auth-container">
         {/* Left: branding */}
         <div className="auth-branding">
-          <Logo variant="full" size={48} />
+          <Logo variant="full" size={120} />
           <h2 className="auth-branding-title">Join the Future of AI</h2>
           <p className="auth-branding-tagline">Build. Prompt. Dominate.</p>
           <div style={{ width: '100%', maxWidth: '380px', height: '380px', marginTop: '10px' }}>
@@ -79,6 +64,9 @@ export default function Register() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
+          <Link to="/" className="auth-back-home">
+            ← Back to Home
+          </Link>
           <h1 className="auth-title">Create Account</h1>
           <p className="auth-subtitle">Register to participate in HEXONA-LLM</p>
 
@@ -140,24 +128,7 @@ export default function Register() {
             </GoldButton>
           </form>
 
-          <div className="auth-divider">
-            <span>or</span>
-          </div>
-
-          <button
-            type="button"
-            onClick={handleGoogle}
-            disabled={googleLoading || loading}
-            className="google-btn"
-          >
-            <svg className="google-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
-              <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
-              <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18A10.96 10.96 0 0 0 1 12c0 1.77.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
-              <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
-            </svg>
-            <span>{googleLoading ? 'Connecting to Google...' : 'Sign up with Google'}</span>
-          </button>
+          <GoogleAuthButton disabled={loading} label="Sign up with Google" />
 
           <p className="auth-footer-text">
             Already have an account? <Link to="/login">Login</Link>

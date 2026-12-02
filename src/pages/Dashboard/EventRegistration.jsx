@@ -221,7 +221,7 @@ export default function EventRegistration() {
               Squad Credentials
             </h3>
 
-            <div style={{ background: 'rgba(0,0,0,0.3)', padding: '20px', borderRadius: '12px', border: '1px solid rgba(212,175,55,0.2)', marginBottom: '20px' }}>
+            <div style={{ background: 'rgba(5, 6, 13, 0.45)', padding: '20px', borderRadius: '12px', border: '1px solid rgba(56,189,248,0.28)', marginBottom: '20px' }}>
               <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', textTransform: 'uppercase', marginBottom: '6px' }}>
                 Shareable Team Code
               </div>
@@ -483,7 +483,7 @@ export default function EventRegistration() {
         {/* Card 1: Create Team */}
         <GlassCard>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
-            <div style={{ width: '44px', height: '44px', borderRadius: '10px', background: 'rgba(212,175,55,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--gold-400)' }}>
+            <div style={{ width: '44px', height: '44px', borderRadius: '10px', background: 'rgba(139,92,246,0.18)', border: '1px solid rgba(139,92,246,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--gold-300)' }}>
               <PlusCircle size={24} />
             </div>
             <div>
@@ -539,7 +539,7 @@ export default function EventRegistration() {
         {/* Card 2: Join Team */}
         <GlassCard>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
-            <div style={{ width: '44px', height: '44px', borderRadius: '10px', background: 'rgba(212,175,55,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--gold-400)' }}>
+            <div style={{ width: '44px', height: '44px', borderRadius: '10px', background: 'rgba(139,92,246,0.18)', border: '1px solid rgba(139,92,246,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--gold-300)' }}>
               <LogIn size={24} />
             </div>
             <div>
@@ -582,8 +582,8 @@ export default function EventRegistration() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 style={{
-                  background: 'rgba(212,175,55,0.08)',
-                  border: '1px solid var(--gold-500)',
+                  background: 'rgba(59,130,246,0.1)',
+                  border: '1px solid var(--ai-cyan)',
                   borderRadius: '10px',
                   padding: '16px',
                 }}
@@ -627,7 +627,7 @@ export default function EventRegistration() {
               onClick={(e) => e.stopPropagation()}
               style={{ textAlign: 'center' }}
             >
-              <div style={{ width: '60px', height: '60px', borderRadius: '50%', background: 'rgba(212,175,55,0.15)', border: '1px solid var(--gold-500)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
+              <div style={{ width: '60px', height: '60px', borderRadius: '50%', background: 'rgba(59,130,246,0.18)', border: '1px solid var(--ai-cyan)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
                 <Sparkles size={28} color="var(--gold-400)" />
               </div>
 

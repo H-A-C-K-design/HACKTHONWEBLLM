@@ -1,15 +1,21 @@
 import { useState, useMemo } from 'react';
-import { Users, Search, Download, Trash2, Crown, ExternalLink, Shield } from 'lucide-react';
+import { Users, Search, Download, Trash2, Crown } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useRealtime } from '../../../hooks/useRealtime';
-import { disbandTeam, removeMember } from '../../../firebase/db';
+import { disbandTeam } from '../../../firebase/db';
 import GlassCard from '../../../components/GlassCard';
 import GoldButton from '../../../components/GoldButton';
 import EmptyState from '../../../components/EmptyState';
 import { formatDate } from '../../../utils/formatDate';
+import {
+  StickyHeaderSlot,
+  CountUpNumber,
+  StaggerRevealGroup,
+  StaggerRevealItem,
+} from '../DashboardMotion';
 
 export default function AdminTeams() {
-  const { data: rawTeams, loading: teamsLoading } = useRealtime('teams');
+  const { data: rawTeams } = useRealtime('teams');
   const { data: rawUsers } = useRealtime('users');
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -102,35 +108,33 @@ export default function AdminTeams() {
 
   return (
     <div className="admin-teams-page">
+      <StickyHeaderSlot>
+        <div className="topbar-search-wrap">
+          <Search size={15} className="topbar-search-icon" />
+          <input
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="input-field topbar-search-input"
+            placeholder="Search team name, code, or track..."
+          />
+        </div>
+
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+          <GoldButton variant="secondary" size="sm" onClick={exportTeamsCSV} icon={<Download size={14} />}>
+            Teams CSV
+          </GoldButton>
+          <GoldButton variant="secondary" size="sm" onClick={exportParticipantsCSV} icon={<Download size={14} />}>
+            Participants CSV
+          </GoldButton>
+        </div>
+      </StickyHeaderSlot>
+
       <div className="dash-section-header">
         <div>
           <h2 className="dash-heading">Manage Enrolled Squads</h2>
           <p className="dash-subheading">
-            Live database of teams, leader credentials, and participant rosters
+            Live database of <CountUpNumber value={filteredTeams.length} /> visible squads, leader credentials, and rosters
           </p>
-        </div>
-
-        <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-          <GoldButton variant="secondary" size="sm" onClick={exportTeamsCSV} icon={<Download size={14} />}>
-            Export Teams CSV
-          </GoldButton>
-          <GoldButton variant="secondary" size="sm" onClick={exportParticipantsCSV} icon={<Download size={14} />}>
-            Export Participants CSV
-          </GoldButton>
-        </div>
-      </div>
-
-      {/* Search Bar */}
-      <div style={{ marginBottom: '24px' }}>
-        <div style={{ position: 'relative', maxWidth: '420px' }}>
-          <Search size={18} style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
-          <input
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="input-field"
-            placeholder="Search by team name, code, or track..."
-            style={{ paddingLeft: '40px' }}
-          />
         </div>
       </div>
 
@@ -143,12 +147,13 @@ export default function AdminTeams() {
           />
         </GlassCard>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+        <StaggerRevealGroup style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           {filteredTeams.map((team) => {
             const membersList = team.members ? Object.entries(team.members).map(([uid, m]) => ({ uid, ...m })) : [];
 
             return (
-              <GlassCard key={team.id}>
+              <StaggerRevealItem key={team.id}>
+                <GlassCard>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px', marginBottom: '14px' }}>
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -165,7 +170,7 @@ export default function AdminTeams() {
                   </div>
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <span className="status-badge" style={{ background: 'rgba(212,175,55,0.1)', color: 'var(--gold-300)', border: '1px solid var(--gold-500)' }}>
+                    <span className="status-badge" style={{ background: 'rgba(59,130,246,0.16)', color: 'var(--gold-300)', border: '1px solid var(--ai-cyan)' }}>
                       {membersList.length} Members
                     </span>
                     <button
@@ -218,10 +223,11 @@ export default function AdminTeams() {
                     </div>
                   ))}
                 </div>
-              </GlassCard>
+                </GlassCard>
+              </StaggerRevealItem>
             );
           })}
-        </div>
+        </StaggerRevealGroup>
       )}
     </div>
   );

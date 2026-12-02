@@ -3,11 +3,6 @@ import {
   FileCheck2,
   Download,
   ExternalLink,
-  Award,
-  MessageSquare,
-  Search,
-  CheckCircle,
-  Filter,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useRealtime } from '../../../hooks/useRealtime';
@@ -16,6 +11,11 @@ import GlassCard from '../../../components/GlassCard';
 import GoldButton from '../../../components/GoldButton';
 import EmptyState from '../../../components/EmptyState';
 import { formatDate } from '../../../utils/formatDate';
+import {
+  StickyHeaderSlot,
+  StaggerRevealGroup,
+  StaggerRevealItem,
+} from '../DashboardMotion';
 
 export default function AdminSubmissions() {
   const { data: rawRounds } = useRealtime('rounds');
@@ -69,7 +69,7 @@ export default function AdminSubmissions() {
       );
       toast.success('Evaluation saved and published to squad!');
       setEvalModal(null);
-    } catch (err) {
+    } catch {
       toast.error('Failed to update evaluation');
     } finally {
       setSaving(false);
@@ -109,6 +109,26 @@ export default function AdminSubmissions() {
 
   return (
     <div className="admin-submissions-page">
+      <StickyHeaderSlot>
+        <div className="topbar-filter-group" role="group" aria-label="Select round">
+          <span className="topbar-filter-label">Round:</span>
+          {rounds.map((r) => (
+            <button
+              key={r.id}
+              type="button"
+              className={`filter-pill filter-pill-sm ${activeRoundId === r.id ? 'active' : ''}`}
+              onClick={() => setSelectedRoundId(r.id)}
+            >
+              {r.name}
+            </button>
+          ))}
+        </div>
+
+        <GoldButton variant="secondary" size="sm" onClick={exportSubmissionsCSV} icon={<Download size={14} />}>
+          Export Round CSV
+        </GoldButton>
+      </StickyHeaderSlot>
+
       <div className="dash-section-header">
         <div>
           <h2 className="dash-heading">Submission Reviews & Grading</h2>
@@ -116,23 +136,6 @@ export default function AdminSubmissions() {
             Review presentation decks, grade technical deliverables, and shortlist top squads
           </p>
         </div>
-
-        <GoldButton variant="secondary" size="sm" onClick={exportSubmissionsCSV} icon={<Download size={14} />}>
-          Export Round CSV
-        </GoldButton>
-      </div>
-
-      {/* Select Round Tabs */}
-      <div className="filter-pills" style={{ marginBottom: '24px' }}>
-        {rounds.map((r) => (
-          <button
-            key={r.id}
-            className={`filter-pill ${activeRoundId === r.id ? 'active' : ''}`}
-            onClick={() => setSelectedRoundId(r.id)}
-          >
-            {r.name}
-          </button>
-        ))}
       </div>
 
       {currentSubmissions.length === 0 ? (
@@ -144,9 +147,10 @@ export default function AdminSubmissions() {
           />
         </GlassCard>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+        <StaggerRevealGroup style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           {currentSubmissions.map((sub) => (
-            <GlassCard key={sub.teamId}>
+            <StaggerRevealItem key={sub.teamId}>
+              <GlassCard>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px', marginBottom: '12px' }}>
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -166,7 +170,7 @@ export default function AdminSubmissions() {
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                   {sub.score != null && (
-                    <div style={{ background: 'rgba(212,175,55,0.15)', border: '1px solid var(--gold-500)', padding: '6px 14px', borderRadius: '8px', color: 'var(--gold-300)', fontWeight: 700, fontSize: '1rem' }}>
+                    <div style={{ background: 'rgba(139,92,246,0.18)', border: '1px solid var(--gold-500)', padding: '6px 14px', borderRadius: '8px', color: 'var(--gold-300)', fontWeight: 700, fontSize: '1rem' }}>
                       {sub.score} / 100
                     </div>
                   )}
@@ -215,9 +219,10 @@ export default function AdminSubmissions() {
                   <strong>Feedback:</strong> {sub.feedback}
                 </div>
               )}
-            </GlassCard>
+              </GlassCard>
+            </StaggerRevealItem>
           ))}
-        </div>
+        </StaggerRevealGroup>
       )}
 
       {/* Grade / Evaluate Modal */}

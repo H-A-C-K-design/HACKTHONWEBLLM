@@ -1,6 +1,5 @@
-import { useState, useEffect } from 'react';
+import { useMemo } from 'react';
 import { NavLink, useNavigate, useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import {
   Users,
   Megaphone,
@@ -13,37 +12,27 @@ import {
   ChevronRight,
   LogOut,
   Calendar,
-  Layers,
-  Award,
   Settings,
   HelpCircle,
   FileCheck,
 } from 'lucide-react';
+import toast from 'react-hot-toast';
 import { useAuth } from '../../context/AuthContext';
 import { logoutUser } from '../../firebase/auth';
 import { useRealtime } from '../../hooks/useRealtime';
 import Logo from '../../components/Logo';
-import toast from 'react-hot-toast';
 
 export default function Sidebar({ expanded, setExpanded, mobileOpen, setMobileOpen }) {
   const { user, profile, isAdmin } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Listen to announcements for unread badge count
   const { data: announcementsData } = useRealtime('announcements');
-  const [unreadCount, setUnreadCount] = useState(0);
-
-  useEffect(() => {
-    if (!announcementsData) {
-      setUnreadCount(0);
-      return;
-    }
+  const unreadCount = useMemo(() => {
+    if (!announcementsData) return 0;
     const lastRead = profile?.lastReadAnnouncements || 0;
-    const announcements = Object.values(announcementsData);
-    const unread = announcements.filter((a) => (a.createdAt || 0) > lastRead).length;
-    setUnreadCount(unread);
-  }, [announcementsData, profile]);
+    return Object.values(announcementsData).filter((a) => (a.createdAt || 0) > lastRead).length;
+  }, [announcementsData, profile?.lastReadAnnouncements]);
 
   const handleLogout = async () => {
     try {
@@ -93,6 +82,12 @@ export default function Sidebar({ expanded, setExpanded, mobileOpen, setMobileOp
     if (setMobileOpen) setMobileOpen(false);
   };
 
+  const isRouteActive = (item) =>
+    item.exact
+      ? location.pathname === item.path
+      : location.pathname.startsWith(item.path) &&
+        (item.path === '/dashboard' ? location.pathname === '/dashboard' : true);
+
   return (
     <aside
       className={`dash-sidebar ${expanded ? 'expanded' : 'collapsed'} ${
@@ -102,10 +97,11 @@ export default function Sidebar({ expanded, setExpanded, mobileOpen, setMobileOp
       {/* Sidebar Header */}
       <div className="sidebar-header">
         <NavLink to="/" onClick={closeMobile} style={{ display: 'flex', alignItems: 'center' }}>
-          <Logo variant={expanded ? 'full' : 'icon'} size={expanded ? 32 : 36} />
+          <Logo variant={expanded ? 'full' : 'icon'} size={expanded ? 58 : 32} />
         </NavLink>
 
         <button
+          type="button"
           className="sidebar-collapse-btn"
           onClick={() => setExpanded(!expanded)}
           title={expanded ? 'Collapse sidebar' : 'Expand sidebar'}
@@ -120,10 +116,7 @@ export default function Sidebar({ expanded, setExpanded, mobileOpen, setMobileOp
 
         {navItems.map((item) => {
           const Icon = item.icon;
-          const isActive = item.exact
-            ? location.pathname === item.path
-            : location.pathname.startsWith(item.path) &&
-              (item.path === '/dashboard' ? location.pathname === '/dashboard' : true);
+          const isActive = isRouteActive(item);
 
           return (
             <NavLink
@@ -146,7 +139,10 @@ export default function Sidebar({ expanded, setExpanded, mobileOpen, setMobileOp
         {isAdmin && (
           <>
             {expanded && (
-              <div className="nav-section-title" style={{ marginTop: '16px', color: 'var(--gold-400)' }}>
+              <div
+                className="nav-section-title"
+                style={{ marginTop: '16px', color: 'var(--gold-400)' }}
+              >
                 ADMIN CONTROL
               </div>
             )}
@@ -184,7 +180,9 @@ export default function Sidebar({ expanded, setExpanded, mobileOpen, setMobileOp
           </div>
           {expanded && (
             <div className="user-info">
-              <span className="user-name">{profile?.name || user?.displayName || 'Participant'}</span>
+              <span className="user-name">
+                {profile?.name || user?.displayName || 'Participant'}
+              </span>
               <span className="user-subtext">
                 {isAdmin ? 'Administrator' : profile?.teamId ? 'Team Member' : 'Solo'}
               </span>
@@ -193,6 +191,7 @@ export default function Sidebar({ expanded, setExpanded, mobileOpen, setMobileOp
         </div>
 
         <button
+          type="button"
           className="logout-btn"
           onClick={handleLogout}
           title="Sign out of HEXONA-LLM"

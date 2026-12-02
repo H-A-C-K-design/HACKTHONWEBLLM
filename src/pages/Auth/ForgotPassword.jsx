@@ -48,7 +48,7 @@ export default function ForgotPassword() {
       <div className="auth-container">
         {/* Left: branding */}
         <div className="auth-branding">
-          <Logo variant="full" size={48} />
+          <Logo variant="full" size={120} />
           <h2 className="auth-branding-title">Account Recovery</h2>
           <p className="auth-branding-tagline">Build. Prompt. Dominate.</p>
           <div style={{ width: '100%', maxWidth: '380px', height: '380px', marginTop: '10px' }}>
@@ -63,6 +63,9 @@ export default function ForgotPassword() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
+          <Link to="/" className="auth-back-home">
+            ← Back to Home
+          </Link>
           <h1 className="auth-title">Reset Password</h1>
           <p className="auth-subtitle">
             Enter your email address and we will send you a recovery link to restore access.
@@ -75,13 +78,13 @@ export default function ForgotPassword() {
                   width: '64px',
                   height: '64px',
                   borderRadius: '50%',
-                  background: 'rgba(212, 175, 55, 0.1)',
-                  border: '1px solid var(--gold-500)',
+                  background: 'rgba(59, 130, 246, 0.14)',
+                  border: '1px solid #22D3EE',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   margin: '0 auto 16px auto',
-                  color: 'var(--gold-400)',
+                  color: '#67E8F9',
                   fontSize: '24px',
                 }}
               >

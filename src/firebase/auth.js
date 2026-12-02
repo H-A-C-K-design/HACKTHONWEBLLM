@@ -8,10 +8,11 @@ import {
   sendEmailVerification,
   updateProfile,
 } from 'firebase/auth';
-import { ref, set, serverTimestamp, get } from 'firebase/database';
+import { get, ref, set } from 'firebase/database';
 import { auth, db } from './config';
 
 const googleProvider = new GoogleAuthProvider();
+googleProvider.setCustomParameters({ prompt: 'select_account' });
 
 /**
  * Register a new user with email/password.
@@ -78,19 +79,19 @@ export async function loginUser(email, password) {
 }
 
 /**
- * Sign in with Google.
- * Creates profile in RTDB if it doesn't exist.
+ * Sign in or register using Google OAuth popup.
+ * Creates an RTDB participant profile if missing, without overwriting existing role/team data.
  */
 export async function signInWithGoogle() {
-  const result = await signInWithPopup(auth, googleProvider);
-  const user = result.user;
+  const userCredential = await signInWithPopup(auth, googleProvider);
+  const user = userCredential.user;
 
-  // Safely check/create profile in RTDB
   try {
-    const snapshot = await get(ref(db, `users/${user.uid}`));
-    if (!snapshot.exists()) {
-      await set(ref(db, `users/${user.uid}`), {
-        name: user.displayName || 'Participant',
+    const userRef = ref(db, `users/${user.uid}`);
+    const snap = await get(userRef);
+    if (!snap.exists()) {
+      await set(userRef, {
+        name: user.displayName || user.email?.split('@')[0] || 'Participant',
         email: user.email || '',
         phone: '',
         college: '',
@@ -102,7 +103,7 @@ export async function signInWithGoogle() {
       });
     }
   } catch (dbErr) {
-    console.warn('Realtime Database profile sync notice:', dbErr);
+    console.warn('Could not sync Google user profile to RTDB:', dbErr);
   }
 
   return user;

@@ -1,44 +1,51 @@
 /* ═══════════════════════════════════════════════════════
-   HEXONA-LLM — Design Tokens
+   HEXONA-LLM — Design Tokens (Futuristic Purple / Blue / Cyan)
    ═══════════════════════════════════════════════════════ */
 
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Orbitron:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Rajdhani:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Orbitron:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Rajdhani:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 :root {
   /* ── Backgrounds ── */
-  --bg-0: #0B0B0D;
-  --bg-1: #121214;
-  --bg-2: #1A1A1D;
-  --bg-3: #242428;
+  --bg-0: #05060D;
+  --bg-1: #090B16;
+  --bg-2: #0F1428;
+  --bg-3: #171E38;
 
-  /* ── Greys ── */
-  --grey-500: #6B6B73;
-  --grey-400: #8A8A93;
-  --grey-300: #A8A8B0;
+  /* ── Greys / Slate ── */
+  --grey-500: #64748B;
+  --grey-400: #94A3B8;
+  --grey-300: #CBD5E1;
 
-  /* ── Gold ── */
-  --gold-300: #F3DFA2;
-  --gold-400: #E6C766;
-  --gold-500: #D4AF37;
-  --gold-600: #B8942A;
-  --gold-700: #8A6D1D;
-  --gold-gradient: linear-gradient(135deg, #F3DFA2 0%, #D4AF37 45%, #8A6D1D 100%);
-  --gold-gradient-text: linear-gradient(135deg, #F3DFA2 0%, #D4AF37 50%, #E6C766 100%);
-  --gold-gradient-btn: linear-gradient(135deg, #F3DFA2 0%, #D4AF37 45%, #B8942A 100%);
+  /* ── Primary Futuristic Accents (Purple / Blue / Cyan) ── */
+  --ai-cyan: #22D3EE;
+  --ai-sky: #38BDF8;
+  --ai-blue: #3B82F6;
+  --ai-purple: #8B5CF6;
+  --ai-violet: #A855F7;
+
+  /* ── Unified Accent Aliases (preserving existing token names across Auth & Dashboard) ── */
+  --gold-300: #67E8F9;
+  --gold-400: #60A5FA;
+  --gold-500: #8B5CF6;
+  --gold-600: #3B82F6;
+  --gold-700: #6D28D9;
+  --gold-gradient: linear-gradient(135deg, #7C3AED 0%, #2563EB 55%, #06B6D4 100%);
+  --gold-gradient-text: linear-gradient(125deg, #E0F2FE 0%, #38BDF8 34%, #818CF8 68%, #C084FC 100%);
+  --gold-gradient-btn: linear-gradient(135deg, #7C3AED 0%, #2563EB 55%, #06B6D4 100%);
 
   /* ── Text ── */
-  --text-primary: #FFFFFF;
-  --text-secondary: #D9D9DE;
-  --text-muted: #9A9AA3;
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
 
   /* ── Glass ── */
-  --glass: rgba(255, 255, 255, 0.04);
-  --glass-hover: rgba(255, 255, 255, 0.07);
-  --glass-border: rgba(212, 175, 55, 0.25);
-  --glass-border-subtle: rgba(255, 255, 255, 0.08);
-  --glow-gold: 0 0 24px rgba(212, 175, 55, 0.35);
-  --glow-gold-sm: 0 0 12px rgba(212, 175, 55, 0.2);
-  --glow-gold-lg: 0 0 48px rgba(212, 175, 55, 0.3);
+  --glass: rgba(14, 17, 34, 0.65);
+  --glass-hover: rgba(23, 30, 56, 0.78);
+  --glass-border: rgba(139, 92, 246, 0.28);
+  --glass-border-subtle: rgba(148, 163, 184, 0.14);
+  --glow-gold: 0 0 24px rgba(59, 130, 246, 0.35);
+  --glow-gold-sm: 0 0 12px rgba(34, 211, 238, 0.22);
+  --glow-gold-lg: 0 0 48px rgba(139, 92, 246, 0.32);
 
   /* ── Semantic ── */
   --success: #34D399;
@@ -47,8 +54,8 @@
   --info: #60A5FA;
 
   /* ── Typography ── */
-  --font-display: 'Cinzel', serif;
-  --font-heading: 'Playfair Display', serif;
+  --font-display: 'Space Grotesk', 'Inter', sans-serif;
+  --font-heading: 'Space Grotesk', 'Inter', sans-serif;
   --font-accent: 'Orbitron', sans-serif;
   --font-accent-alt: 'Rajdhani', sans-serif;
   --font-body: 'Inter', sans-serif;

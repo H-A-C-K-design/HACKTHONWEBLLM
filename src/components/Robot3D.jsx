@@ -13,6 +13,19 @@ import * as THREE from 'three';
  * - Floating orbiting holographic UI HUD cards ("AI", Code cards, Metrics)
  * - Smooth cursor tracking / head turn and responsive hover physics
  */
+function hasWebGLSupport() {
+  if (typeof window === 'undefined') return false;
+  try {
+    const canvas = document.createElement('canvas');
+    return !!(
+      window.WebGLRenderingContext &&
+      (canvas.getContext('webgl2') || canvas.getContext('webgl') || canvas.getContext('experimental-webgl'))
+    );
+  } catch {
+    return false;
+  }
+}
+
 export default function Robot3D({
   className = '',
   size = 'hero', // 'hero' | 'auth' | 'card'
@@ -20,15 +33,29 @@ export default function Robot3D({
   autoRotate = false,
 }) {
   const containerRef = useRef(null);
-  const [loaded, setLoaded] = useState(false);
+  const [webglSupported] = useState(() => hasWebGLSupport());
+  const [loaded, setLoaded] = useState(() => !hasWebGLSupport());
 
   useEffect(() => {
     const container = containerRef.current;
-    if (!container) return;
+    if (!container || !webglSupported) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Dimensions
     let width = container.clientWidth || 400;
     let height = container.clientHeight || 450;
+
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance',
+      });
+    } catch {
+      return;
+    }
 
     // ─── Scene, Camera, Renderer ───
     const scene = new THREE.Scene();
@@ -43,11 +70,6 @@ export default function Robot3D({
       camera.position.set(0, 0, 5.4);
     }
 
-    const renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      alpha: true,
-      powerPreference: 'high-performance',
-    });
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -117,10 +139,10 @@ export default function Robot3D({
     keyLight.position.set(4, 5, 5);
     scene.add(keyLight);
 
-    // Warm Gold rim light (matching Hexona theme)
-    const goldRimLight = new THREE.DirectionalLight(0xd4af37, 2.2);
-    goldRimLight.position.set(-5, 2, -3);
-    scene.add(goldRimLight);
+    // Violet-Purple rim light (matching Hexona AI theme)
+    const purpleRimLight = new THREE.DirectionalLight(0x8b5cf6, 2.5);
+    purpleRimLight.position.set(-5, 2, -3);
+    scene.add(purpleRimLight);
 
     // Bottom bounce light
     const blueFill = new THREE.DirectionalLight(0x0ea5e9, 1.8);
@@ -584,7 +606,7 @@ export default function Robot3D({
         // Code lines
         ctx.fillStyle = 'rgba(56, 189, 248, 0.85)';
         ctx.fillRect(28, 60, 160, 16);
-        ctx.fillStyle = 'rgba(212, 175, 55, 0.8)';
+        ctx.fillStyle = 'rgba(168, 85, 247, 0.85)';
         ctx.fillRect(28, 90, 120, 16);
         ctx.fillStyle = 'rgba(148, 163, 184, 0.6)';
         ctx.fillRect(28, 120, 180, 14);
@@ -596,7 +618,7 @@ export default function Robot3D({
         ctx.fill();
         ctx.fillStyle = '#fff';
         ctx.fillRect(78, 38, 110, 14);
-        ctx.fillStyle = 'rgba(212, 175, 55, 0.85)';
+        ctx.fillStyle = 'rgba(168, 85, 247, 0.85)';
         ctx.fillRect(78, 62, 70, 12);
       }
 
@@ -679,77 +701,103 @@ export default function Robot3D({
 
     // Eye blinking timer
     let blinkTimer = 0;
+    let isVisible = true;
+    let isTabActive = !document.hidden;
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+      },
+      { threshold: 0.05 }
+    );
+    io.observe(container);
+
+    const handleVisibility = () => {
+      isTabActive = !document.hidden;
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
 
     let animId;
-    const animate = () => {
-      animId = requestAnimationFrame(animate);
+    const renderScene = () => {
       const elapsedTime = clock.getElapsedTime();
 
       // 1. Hover Bobbing (sinusoidal float)
-      const hoverOffset = Math.sin(elapsedTime * 2.2) * 0.12;
+      const hoverOffset = prefersReducedMotion ? 0 : Math.sin(elapsedTime * 2.2) * 0.12;
       bodyBobGroup.position.y = hoverOffset;
-      bodyBobGroup.rotation.z = Math.sin(elapsedTime * 1.5) * 0.03;
+      bodyBobGroup.rotation.z = prefersReducedMotion ? 0 : Math.sin(elapsedTime * 1.5) * 0.03;
 
       // 2. Head & Torso smooth mouse tracking
       headGroup.rotation.y += (targetHeadRotY - headGroup.rotation.y) * 0.08;
       headGroup.rotation.x += (targetHeadRotX - headGroup.rotation.x) * 0.08;
       bodyBobGroup.rotation.y += (targetBodyRotY - bodyBobGroup.rotation.y) * 0.05;
 
-      if (autoRotate) {
+      if (autoRotate && !prefersReducedMotion) {
         robotRoot.rotation.y = Math.sin(elapsedTime * 0.5) * 0.2;
       }
 
       // 3. Right Arm Waving Hello
-      const wave = Math.sin(elapsedTime * 4.5) * 0.24;
+      const wave = prefersReducedMotion ? 0 : Math.sin(elapsedTime * 4.5) * 0.24;
       rForearmGroup.rotation.z = wave;
       rHandGroup.rotation.z = wave * 0.4;
 
       // 4. Jet Exhaust Flicker & Pulsing
-      const flameFlicker = 1.0 + (Math.random() - 0.5) * 0.25;
+      const flameFlicker = prefersReducedMotion ? 1.0 : 1.0 + (Math.random() - 0.5) * 0.25;
       leftNozzleGroup.traverse((child) => {
         if (child.name === 'flame') child.scale.set(flameFlicker, flameFlicker * 1.1, flameFlicker);
       });
       rightNozzleGroup.traverse((child) => {
         if (child.name === 'flame') child.scale.set(flameFlicker, flameFlicker * 1.1, flameFlicker);
       });
-      thrusterLight.intensity = 2.8 + Math.sin(elapsedTime * 12) * 0.6;
-      reactorLight.intensity = 2.0 + Math.sin(elapsedTime * 3) * 0.5;
+      thrusterLight.intensity = prefersReducedMotion ? 2.8 : 2.8 + Math.sin(elapsedTime * 12) * 0.6;
+      reactorLight.intensity = prefersReducedMotion ? 2.0 : 2.0 + Math.sin(elapsedTime * 3) * 0.5;
 
       // 5. Floating HUD Orbit & Parallax
-      aiBadge1.position.y = 1.2 + Math.sin(elapsedTime * 1.8 + 1) * 0.08;
-      aiBadge2.position.y = 0.9 + Math.sin(elapsedTime * 1.6 + 2) * 0.08;
-      codeCard.position.y = 0.3 + Math.sin(elapsedTime * 1.5 + 3) * 0.06;
-      pillCard.position.y = -0.45 + Math.sin(elapsedTime * 1.7 + 4) * 0.06;
+      if (!prefersReducedMotion) {
+        aiBadge1.position.y = 1.2 + Math.sin(elapsedTime * 1.8 + 1) * 0.08;
+        aiBadge2.position.y = 0.9 + Math.sin(elapsedTime * 1.6 + 2) * 0.08;
+        codeCard.position.y = 0.3 + Math.sin(elapsedTime * 1.5 + 3) * 0.06;
+        pillCard.position.y = -0.45 + Math.sin(elapsedTime * 1.7 + 4) * 0.06;
 
-      // 6. Blink Animation Cycle
-      blinkTimer += 0.016;
-      if (blinkTimer > 3.8) {
-        const progress = (blinkTimer - 3.8) / 0.16; // 160ms blink
-        if (progress <= 1) {
-          drawEyes(Math.sin(progress * Math.PI));
-        } else {
-          drawEyes(0);
-          blinkTimer = 0;
+        // 6. Blink Animation Cycle
+        blinkTimer += 0.016;
+        if (blinkTimer > 3.8) {
+          const progress = (blinkTimer - 3.8) / 0.16;
+          if (progress <= 1) {
+            drawEyes(Math.sin(progress * Math.PI));
+          } else {
+            drawEyes(0);
+            blinkTimer = 0;
+          }
         }
-      }
 
-      // 7. Sparks drift
-      sparks.rotation.y = elapsedTime * 0.05;
+        // 7. Sparks drift
+        sparks.rotation.y = elapsedTime * 0.05;
+      }
 
       renderer.render(scene, camera);
     };
 
-    animate();
-    setLoaded(true);
+    const animate = () => {
+      animId = requestAnimationFrame(animate);
+      if (!isVisible || !isTabActive) return;
+      renderScene();
+    };
+
+    renderScene();
+    if (!prefersReducedMotion) {
+      animate();
+    }
+    const readyTimer = requestAnimationFrame(() => setLoaded(true));
 
     // ── Resize Observer ──
     const handleResize = () => {
       if (!container) return;
-      width = container.clientWidth;
-      height = container.clientHeight;
+      width = container.clientWidth || 400;
+      height = container.clientHeight || 450;
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
       renderer.setSize(width, height);
+      if (prefersReducedMotion) renderScene();
     };
 
     const resizeObserver = new ResizeObserver(handleResize);
@@ -757,16 +805,19 @@ export default function Robot3D({
 
     // ── Cleanup ──
     return () => {
-      cancelAnimationFrame(animId);
+      cancelAnimationFrame(readyTimer);
+      if (animId) cancelAnimationFrame(animId);
+      io.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibility);
       window.removeEventListener('mousemove', handleMouseMove);
       resizeObserver.disconnect();
-      if (container && renderer.domElement) {
+      if (container && renderer.domElement && container.contains(renderer.domElement)) {
         container.removeChild(renderer.domElement);
       }
       renderer.dispose();
       scene.clear();
     };
-  }, [size, interactive, autoRotate]);
+  }, [size, interactive, autoRotate, webglSupported]);
 
   return (
     <div
@@ -783,7 +834,22 @@ export default function Robot3D({
         overflow: 'visible',
       }}
     >
-      {!loaded && (
+      {!webglSupported && (
+        <img
+          src="/assets/ai-robot.png"
+          alt="AI-9 HEXONA Mascot"
+          loading="lazy"
+          decoding="async"
+          style={{
+            width: '100%',
+            maxWidth: size === 'hero' ? '420px' : '300px',
+            height: 'auto',
+            borderRadius: '20px',
+            objectFit: 'contain',
+          }}
+        />
+      )}
+      {!loaded && webglSupported && (
         <div
           style={{
             position: 'absolute',

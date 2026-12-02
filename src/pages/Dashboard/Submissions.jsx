@@ -216,7 +216,7 @@ function RoundSubmissionCard({ round, teamId, uid, canSubmit }) {
               ✓ {submission.status ? submission.status.replace('_', ' ') : 'Submitted'}
             </span>
           ) : isRoundOpen ? (
-            <span className="status-badge" style={{ background: 'rgba(212,175,55,0.15)', color: 'var(--gold-300)', border: '1px solid var(--gold-500)' }}>
+            <span className="status-badge" style={{ background: 'rgba(59,130,246,0.18)', color: 'var(--gold-300)', border: '1px solid var(--ai-cyan)' }}>
               ● Open for Submission
             </span>
           ) : (
@@ -264,8 +264,8 @@ function RoundSubmissionCard({ round, teamId, uid, canSubmit }) {
                       gap: '6px',
                       color: 'var(--gold-300)',
                       fontSize: '0.85rem',
-                      background: 'rgba(212,175,55,0.1)',
-                      border: '1px solid rgba(212,175,55,0.3)',
+                      background: 'rgba(59,130,246,0.14)',
+                      border: '1px solid rgba(56,189,248,0.35)',
                       padding: '6px 12px',
                       borderRadius: '8px',
                     }}
@@ -338,7 +338,7 @@ function RoundSubmissionCard({ round, teamId, uid, canSubmit }) {
                 </span>
               </div>
               {submission.score != null && (
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'rgba(212,175,55,0.15)', padding: '4px 12px', borderRadius: '8px', border: '1px solid var(--gold-500)', color: 'var(--gold-300)', fontWeight: 700 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'rgba(139,92,246,0.18)', padding: '4px 12px', borderRadius: '8px', border: '1px solid var(--gold-500)', color: 'var(--gold-300)', fontWeight: 700 }}>
                   <Award size={16} /> Score: {submission.score} / 100
                 </div>
               )}

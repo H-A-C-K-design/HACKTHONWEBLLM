@@ -1,19 +1,21 @@
 import { motion } from 'framer-motion';
 
 /**
- * Hexagon spinner loader with gold gradient.
+ * Hexagon spinner loader with purple-blue-cyan gradient.
  */
 export default function Loader({ size = 64, text = '' }) {
   return (
-    <div style={{
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: '16px',
-      padding: '40px',
-      minHeight: '200px',
-    }}>
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: '16px',
+        padding: '40px',
+        minHeight: '200px',
+      }}
+    >
       <motion.svg
         width={size}
         height={size}
@@ -23,9 +25,9 @@ export default function Loader({ size = 64, text = '' }) {
       >
         <defs>
           <linearGradient id="loader-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#F3DFA2" />
-            <stop offset="50%" stopColor="#D4AF37" />
-            <stop offset="100%" stopColor="#8A6D1D" />
+            <stop offset="0%" stopColor="#22D3EE" />
+            <stop offset="50%" stopColor="#3B82F6" />
+            <stop offset="100%" stopColor="#A855F7" />
           </linearGradient>
         </defs>
         <polygon
@@ -53,7 +55,7 @@ export default function Loader({ size = 64, text = '' }) {
           style={{
             fontFamily: "'Orbitron', sans-serif",
             fontSize: '0.85rem',
-            color: 'var(--gold-400)',
+            color: '#67E8F9',
             letterSpacing: '0.1em',
             textTransform: 'uppercase',
           }}

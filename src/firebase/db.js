@@ -61,11 +61,13 @@ export async function createTeam(uid, userName, userCollege, { teamName, track, 
     leaderUid: uid,
     memberCount: 1,
     createdAt: now,
-  };
-  updates[`teams/${teamId}/members/${uid}`] = {
-    name: userName,
-    college: userCollege || '',
-    joinedAt: now,
+    members: {
+      [uid]: {
+        name: userName,
+        college: userCollege || '',
+        joinedAt: now,
+      },
+    },
   };
   updates[`teamCodes/${code}`] = teamId;
   updates[`users/${uid}/teamId`] = teamId;
@@ -87,6 +89,9 @@ export async function joinTeam(uid, userName, userCollege, teamCode, maxTeamSize
   }
 
   const team = teamSnapshot.val();
+  if (team.members && team.members[uid]) {
+    throw new Error('You are already a member of this squad.');
+  }
   const currentMembers = team.members ? Object.keys(team.members).length : 0;
   if (currentMembers >= maxTeamSize) {
     throw new Error(`Team is full (max ${maxTeamSize} members).`);
@@ -142,7 +147,9 @@ export async function disbandTeam(leaderUid, teamId) {
   const teamSnapshot = await get(ref(db, `teams/${teamId}`));
   if (!teamSnapshot.exists()) throw new Error('Team not found');
   const team = teamSnapshot.val();
-  if (team.leaderUid !== leaderUid) throw new Error('Only the team leader can disband the team');
+  if (leaderUid !== 'admin' && team.leaderUid !== leaderUid) {
+    throw new Error('Only the team leader can disband the team');
+  }
 
   const updates = {};
   updates[`teams/${teamId}`] = null;
@@ -390,27 +397,55 @@ export async function setSettings(path, data) {
 export function listenToStats(callback) {
   const unsubs = [];
 
-  const usersUnsub = onValue(ref(db, 'users'), (snapshot) => {
-    const count = snapshot.exists() ? Object.keys(snapshot.val()).length : 0;
-    callback((prev) => ({ ...prev, participants: count }));
-  });
+  const statsUnsub = onValue(
+    ref(db, 'stats'),
+    (snapshot) => {
+      if (snapshot.exists()) {
+        const val = snapshot.val() || {};
+        callback((prev) => ({
+          participants: val.participants ?? prev.participants,
+          teams: val.teams ?? prev.teams,
+          submissions: val.submissions ?? prev.submissions,
+        }));
+      }
+    },
+    () => {}
+  );
+  unsubs.push(statsUnsub);
+
+  const usersUnsub = onValue(
+    ref(db, 'users'),
+    (snapshot) => {
+      const count = snapshot.exists() ? Object.keys(snapshot.val()).length : 0;
+      callback((prev) => ({ ...prev, participants: count }));
+    },
+    () => {}
+  );
   unsubs.push(usersUnsub);
 
-  const teamsUnsub = onValue(ref(db, 'teams'), (snapshot) => {
-    const count = snapshot.exists() ? Object.keys(snapshot.val()).length : 0;
-    callback((prev) => ({ ...prev, teams: count }));
-  });
+  const teamsUnsub = onValue(
+    ref(db, 'teams'),
+    (snapshot) => {
+      const count = snapshot.exists() ? Object.keys(snapshot.val()).length : 0;
+      callback((prev) => ({ ...prev, teams: count }));
+    },
+    () => {}
+  );
   unsubs.push(teamsUnsub);
 
-  const subsUnsub = onValue(ref(db, 'submissions'), (snapshot) => {
-    let count = 0;
-    if (snapshot.exists()) {
-      snapshot.forEach((round) => {
-        count += Object.keys(round.val()).length;
-      });
-    }
-    callback((prev) => ({ ...prev, submissions: count }));
-  });
+  const subsUnsub = onValue(
+    ref(db, 'submissions'),
+    (snapshot) => {
+      let count = 0;
+      if (snapshot.exists()) {
+        snapshot.forEach((round) => {
+          count += Object.keys(round.val()).length;
+        });
+      }
+      callback((prev) => ({ ...prev, submissions: count }));
+    },
+    () => {}
+  );
   unsubs.push(subsUnsub);
 
   return () => unsubs.forEach((u) => u());

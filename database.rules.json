@@ -1,11 +1,12 @@
 {
   "rules": {
     "users": {
+      ".read": "auth != null && root.child('users/' + auth.uid + '/role').val() === 'admin'",
       "$uid": {
         ".read": "auth != null && (auth.uid === $uid || root.child('users/' + auth.uid + '/role').val() === 'admin')",
         ".write": "auth != null && (auth.uid === $uid || root.child('users/' + auth.uid + '/role').val() === 'admin')",
         "role": {
-          ".write": "root.child('users/' + auth.uid + '/role').val() === 'admin'"
+          ".validate": "newData.val() === 'participant' || root.child('users/' + auth.uid + '/role').val() === 'admin'"
         }
       }
     },
@@ -26,7 +27,7 @@
     "teamCodes": {
       ".read": "auth != null",
       "$code": {
-        ".write": "auth != null && (!data.exists() || root.child('users/' + auth.uid + '/role').val() === 'admin')"
+        ".write": "auth != null && (!data.exists() || root.child('users/' + auth.uid + '/role').val() === 'admin' || root.child('teams/' + data.val() + '/leaderUid').val() === auth.uid)"
       }
     },
     "announcements": {
@@ -43,6 +44,7 @@
       }
     },
     "submissions": {
+      ".read": "auth != null && root.child('users/' + auth.uid + '/role').val() === 'admin'",
       "$roundId": {
         ".read": "root.child('users/' + auth.uid + '/role').val() === 'admin'",
         "$teamId": {

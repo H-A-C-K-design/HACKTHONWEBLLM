@@ -137,16 +137,16 @@ export default function App() {
           </Routes>
         </Suspense>
 
-        {/* Global Toast Notifications (Gold/Dark Cyber Theme) */}
+        {/* Global Toast Notifications (Purple/Blue/Cyan Cyber Theme) */}
         <Toaster
           position="top-right"
           toastOptions={{
             duration: 4000,
             style: {
-              background: '#16161a',
-              color: '#ffffff',
-              border: '1px solid rgba(212, 175, 55, 0.35)',
-              boxShadow: '0 10px 30px rgba(0,0,0,0.6), 0 0 15px rgba(212,175,55,0.15)',
+              background: '#0F1428',
+              color: '#F8FAFC',
+              border: '1px solid rgba(139, 92, 246, 0.4)',
+              boxShadow: '0 10px 30px rgba(2, 6, 23, 0.65), 0 0 18px rgba(34, 211, 238, 0.18)',
               fontFamily: "'Inter', sans-serif",
               fontSize: '0.9rem',
               borderRadius: '10px',
@@ -154,14 +154,14 @@ export default function App() {
             },
             success: {
               iconTheme: {
-                primary: '#D4AF37',
-                secondary: '#0B0B0D',
+                primary: '#22D3EE',
+                secondary: '#05060D',
               },
             },
             error: {
               iconTheme: {
                 primary: '#ff4757',
-                secondary: '#0B0B0D',
+                secondary: '#05060D',
               },
             },
           }}
